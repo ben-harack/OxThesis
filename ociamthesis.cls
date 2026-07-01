@@ -61,8 +61,15 @@
 \def\college#1{\gdef\@college{#1}}
 % Your candidate number (ie for master's submissions)
 \def\candidateno#1{\gdef\@candidateno{#1}}
-% Your word count (for master's submissions)
+% Your word count (for master's submissions; also shown on the DPhil title page in this variant)
 \def\wordcount#1{\gdef\@wordcount{#1}}
+% BH variant: subtitle and department fields for a social-sciences / DPIR-style title page.
+\def\subtitle#1{\gdef\@subtitle{#1}}
+\def\department#1{\gdef\@department{#1}}
+% Sensible empty defaults so the \ifx tests on the title page work when these are unset.
+\def\@subtitle{}
+\def\@department{}
+\def\@wordcount{}
 \newif\ifmasterssubmission
 % adds candidate number and word count in place of name and college
 \masterssubmissionfalse
@@ -218,20 +225,28 @@
     {\@degreedate}}
   \end{center}
 \else
+  % BH variant: social-sciences / DPIR-style title-page layout:
+  % title, subtitle, bold author + college, crest, italic "submitted for the degree of ...",
+  % department / University of Oxford / term, then a word count.
   \begin{center}
-    { \LARGE {\bfseries {\@title}} \par}
-{\large \vspace*{30mm} {\crest \par} \vspace*{25mm}}
-    {{\Large \@author} \par}
-{\large \vspace*{1ex}
-    {{\@college} \par}
-\vspace*{1ex}
+  \vspace*{-6mm}
+    { \huge {\bfseries {\@title}} \par}
+    \ifx\@subtitle\@empty\else
+      {\large \vspace*{3ex} {\@subtitle} \par}
+    \fi
+\vspace*{16mm}
+    {{\Large \bfseries \@author} \par}
+    {\vspace*{1ex} {\@college} \par}
+\vspace*{14mm}
+    {\crest \par}
+\vspace*{26mm}
+    {\it {\submittedtext} \@degree \par}
+\vspace*{5ex}
+    \ifx\@department\@empty\else{{\@department} \par}\fi
     {University of Oxford \par}
-\vspace*{20mm}
-    {{\submittedtext} \par}
 \vspace*{1ex}
-    {\it {\@degree} \par}
-\vspace*{2ex}
-    {\@degreedate}}
+    {\@degreedate} \par
+    \ifx\@wordcount\@empty\else\vspace*{4ex}{Wordcount: {\@wordcount} \par}\fi
   \end{center}
 \fi
   \vfill\null
@@ -408,7 +423,9 @@
 \renewcommand*\MakeUppercase[1]{##1}\@ldbib{#1}}}
 
 % JEM: for crazy multi character set quotes and Unicode and all
-\usepackage{lmodern}
+% BH variant: use plain Computer Modern (T1-encoded, rendered via the cm-super Type1 fonts)
+% rather than Latin Modern.  Leaving lmodern out gives that classic look.
+%\usepackage{lmodern}
 \usepackage[LGR,TS1,T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[greek,latin,english]{babel}
